@@ -1,6 +1,15 @@
 \documentclass{amsart}
 
+\usepackage{style}
+
+\title{UC Berkeley RTG Workshop 2026}
+\author{Notes by John S.\ Nolan, speakers listed below}
+
 \begin{document}
+
+\maketitle
+
+\tableofcontents
 
 \section{Matthew Morrow -- Motivic Cohomology I}
 
@@ -37,7 +46,7 @@ Let's try to actually describe some syntomic cohomology groups.
   Let $R$ be a ring.
   The \emph{Milnor $K$-groups} of $R$ are
   \[
-    K_j^M(R) = R^\times)^{\otimes_\ZZ j} / \bangles{u_1 \otimes \dots \otimes u_j}{u_r + u_s = 1 \textrm{ for some } r \neq s}.
+    K_j^M(R) = R^\times)^{\otimes_\ZZ j} / \bangle{u_1 \otimes \dots \otimes u_j}{u_r + u_s = 1 \textrm{ for some } r \neq s}.
   \]
 \end{dfn}
 
@@ -75,7 +84,9 @@ Here are some useful facts:
         If $F$ is a field, then Artin--Schreier theory gives an isomorphism $\tilde{\nu}(0)(F) = \Hom(G_F, \FF_p)$.
       \item There is an exact sequence
         \[
-          \SES{\Pic(A) / p}{\tilde{\nu(1)(A)}}{\Br(A)[p]}.
+          \begin{tikzcd}
+            0 \rar & \Pic(A) / p \rar & \tilde{\nu(1)(A)} \rar & \Br(A)[p] \rar & 0.
+          \end{tikzcd}
         \]
         One can prove this by reducing to the case where $A$ is smooth.
       \item If $I \subset A$ is a Henselian ideal, then $\tilde{\nu}(j)(A) = \tilde{\nu}(j)(A/I)$.
@@ -88,7 +99,7 @@ Here are some useful facts:
     \begin{align*}
       H^0_\Zar(C, \tilde{\nu}(1)) &= \ker(\tilde{\nu}(1)(F) \to \oplus_{x \in C_0} \tilde{\nu}(1)(F_x)) \\
                                &= \ker(\Br(F)[p] \to \oplus_{x \in C_0} \Br(F_x)[p]) \\
-                               &= 0 \textrm{by the \emph{Brauer--Hasse--Noether theorem}.}
+                               &= 0 \textrm{ by the \emph{Brauer--Hasse--Noether theorem}.}
     \end{align*}
     The moral is that the cohomology of $\tilde{\nu}(j)$ captures interesting arithmetic information.
 \end{itemize}
@@ -153,8 +164,8 @@ The above level of generality is important for dealing with non-noetherian cases
 \section{Matthew Morrow -- Motivic Cohomology II}
 
 Last time we discussed $p$-adic syntomic cohomology and the cdh topology.
-Syntomic cohomology may be viewed as a sheaf $\RGamma_\sym(-, \ZZ_p(j)): \Sch\op \to \Dsf(\ZZ)$.
-We have a sheafification adjunction $L_\cdh: \PSh(\Sch, \Dsf(\ZZ)) \rightleftarrow \Sh_\cdh(\Sch, \Dsf(\ZZ)) : \forget$.
+Syntomic cohomology may be viewed as a sheaf $\RGamma_\syn(-, \ZZ_p(j)): \Sch\op \to \Dsf(\ZZ)$.
+We have a sheafification adjunction $L_\cdh: \PSh(\Sch, \Dsf(\ZZ)) \rightleftarrows \Sh_\cdh(\Sch, \Dsf(\ZZ)) : \forget$.
 The cdh sheafification produces cdh cohomology groups.
 
 \subsection{$p$-adic motivic cohomology}
@@ -473,12 +484,12 @@ where:
   \item The first face map is $d_1(c, x) = c + \rho(x)$, and
   \item The degeneracy map is $s(c) = (c, 0)$.
 \end{itemize}
-We write $\Cone(\rho)$ for the 1-truncated animated ring obtained from $\rho$.
+We write $\cone(\rho)$ for the 1-truncated animated ring obtained from $\rho$.
 (By ``animated ring'' here we mean ``simplicial ring'' up to weak equivalence.)
 
 \begin{ex}
-  We have $\Cone(0 \to C) = C$.
-  More generally, if $I \subset C$ is an ideal, then $\Cone(I \subset C) = C / I$.
+  We have $\cone(0 \to C) = C$.
+  More generally, if $I \subset C$ is an ideal, then $\cone(I \subset C) = C / I$.
 \end{ex}
 
 \begin{ex}
@@ -528,7 +539,9 @@ Here $F$ is the Frobenius.
 \begin{proof}
   By considering the short exact sequence
   \[
-    \SES{W^{(F)}}{W}{F_* W}
+  \begin{tikzcd}
+    0 \rar & W^{(F)} \rar & W \rar & F_* W \rar & 0
+  \end{tikzcd}
   \]
   it suffices to show $\RGamma_\fl(\Spec R, W)$ is concentrated in degree $0$.
   Writing $W = \lim_n W_n$ (with $n$-truncated Witt vectors), it suffices to show $\RGamma_\fl(\Spec R, W_n) = 0$ and the transition maps $W_n(R) \twoheadrightarrow W_{n+1}(R) = 0$.
@@ -632,7 +645,7 @@ Let $X$ be a smooth scheme over a commutative ring $R$.
 
 The category of $D$-modules may be understood as the category of modules over the quasicoherent shaef of associative algebras $D_{X/R}$, where
 \[
-  D_{X/R}(U) = \Osc_X(U)\bangles{\partial_v}{v \in T_X(U)} / \sim
+  D_{X/R}(U) = \Osc_X(U)\bangle{\partial_v}{v \in T_X(U)} / \sim
 \]
 where we impose the relations:
 \begin{itemize}
@@ -657,7 +670,7 @@ The $D$-module axioms impose some strong conditions on the underlying quasicoher
   For $x \in X(F)$, write $M|_{\hat{\Osc}_{X,x}} = \lim_n M / \mfr_x^n$ and $M_x = x^* M$.
   Then we have
   \[
-    M|_{\hat{\Osc}_{X,x}} = M_x \hat{\otimes}_F \hat{\Osc}_{X,x}$.
+    M|_{\hat{\Osc}_{X,x}} = M_x \hat{\otimes}_F \hat{\Osc}_{X,x}.
   \]
 \end{lem}
 
@@ -686,15 +699,15 @@ We can get past this by the following construction:
 \begin{dfn}
   Let $\GG_{a,\ZZ}^\sharp = \Spec \ZZ[t^n / n!]_{n \in \NN}$.
   This is a group scheme with a homomorphism to $\GG_{a,\ZZ}$.
-  We let $\GG_{a,\ZZ}^\hat{\sharp}$ be the formal completion of this, i.e.\ $\Spf \ZZ[[t^n / n!]]_{n \in \NN}$.
-  For arbitrary $R$, let $\GG_{a,R}^\hat{\sharp} = \Spec R \times_{\Spec \ZZ} \GG_{a,\ZZ}^\hat{\sharp}$.
+  We let $\GG_{a,\ZZ}^{\hat{\sharp}}$ be the formal completion of this, i.e.\ $\Spf \ZZ[[t^n / n!]]_{n \in \NN}$.
+  For arbitrary $R$, let $\GG_{a,R}^{\hat{\sharp}} = \Spec R \times_{\Spec \ZZ} \GG_{a,\ZZ}^{\hat{\sharp}}$.
   This is still a formal group scheme with an action to $\AA^1_R$.
 \end{dfn}
 
 \begin{lem}
   Let $R$ be any ring.
-  Then $D_{\AA^1/R}\dMod$ is equivalent to the category $\QCoh(\AA^1)^{\GG_{a,R}^\hat{\sharp}}$ 
-  of $\hat{\GG}_{a,R}^\sharp$-equivariant quasicoherent sheaves on $\AA^1_R$.
+  Then $D_{\AA^1/R}\dMod$ is equivalent to the category $\QCoh(\AA^1)^{\GG_{a,R}^{\hat{\sharp}}}$ 
+  of $\GG_{a,R}^{\hat{\sharp}}$-equivariant quasicoherent sheaves on $\AA^1_R$.
 \end{lem}
 
 \begin{proof}
@@ -708,7 +721,7 @@ We can get past this by the following construction:
 
 Thus the (completed) de Rham stack of $\AA^1_R$ is
 \[
-  \AA^{1,\hat{\dR}}_R = [\AA^1_R / \GG_{a,R}^\hat{\sharp}]
+  \AA^{1,\hat{\dR}}_R = [\AA^1_R / \GG_{a,R}^{\hat{\sharp}}]
 \]
 where we take the quotient stack in the fpqc topology.
 
@@ -724,15 +737,15 @@ Then
   Suppose $X \hookrightarrow \AA^n$ is a regular embedding, so we may view $X$ as a derived fiber product
   \[
     \begin{tikzcd}
-      X \rar \dar & \AA^n_R \dar["(f_1, \dots, f_m)"] \\
-      \Spec R \rar["0"] & \AA^m_R.
+    X \rar \dar & {\AA^n_R} \dar["{(f_1, \dots, f_m)}"] \\
+      {\Spec R} \rar["0"] & {\AA^m_R}.
     \end{tikzcd}
   \]
   Then we get
   \[
     \begin{tikzcd}
-      X^{\hat{\dR}} \rar \dar & (\AA^{1,\hat{\dR}})^{\times n} \dar["(f_1, \dots, f_m)"] \\
-      \Spec R \rar["0"] & (\AA^m_R)^{\times m}.
+      {X^{\hat{\dR}}} \rar \dar & {(\AA^{1,\hat{\dR}})^{\times n}} \dar["{(f_1, \dots, f_m)}"] \\
+      {\Spec R} \rar["0"] & {(\AA^m_R)^{\times m}}.
     \end{tikzcd}
   \]
 \end{ex}
@@ -748,7 +761,7 @@ Recall, for any commutative ring $R$, we have
 \]
 Furthermore, there are equivalences
 \[
-  D_{\AA^1}\dMod \simeq \QCoh(\AA^{1,\har{\dR}}_R)
+  D_{\AA^1}\dMod \simeq \QCoh(\AA^{1,\hat{\dR}}_R)
 \]
 and
 \[
@@ -788,7 +801,7 @@ Let's try to understand why this is the case.
 
 \begin{ex}
   If $R$ is a $\QQ$-algebra, then $\GG_a^{\hat{\sharp}}(A) = \hat{\GG}_a(A)$ classifies nilpotents in $A$.
-  Then $\GG_a^{\hat{\sharp}}(A) \hookrightrrow \AA^1(A)$ is the ideal of nilpotents.
+  Then $\GG_a^{\hat{\sharp}}(A) \hookrightarrow \AA^1(A)$ is the ideal of nilpotents.
 \end{ex}
 
 More generally, we use the fact that the complex $\GG_a^{\hat{\sharp}} \to \AA^1$ is a dg-algebra in schemes.
@@ -950,7 +963,7 @@ We won't define the notion of ``$R$-algebras in groupoids'' precisely, but a key
   Given an algebra $T$ over $R$, the groupoid $[B/I](T)$ consists of diagrams
   \[
     \begin{tikzcd}
-      I \rar[hook] \ar[dr, "d"] & \tilde{T} \rar[twohead] & T \\
+      I \rar[hook] \ar[dr, "d"] & \tilde{T} \dar["f"] \rar[two heads] & T \\
                                 & B & 
     \end{tikzcd}
   \]
