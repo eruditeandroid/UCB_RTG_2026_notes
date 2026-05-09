@@ -1,0 +1,1087 @@
+\documentclass{amsart}
+
+\begin{document}
+
+\section{Matthew Morrow -- Motivic Cohomology I}
+
+Voevodsky and others developed a satisfactory theory of motivic cohomology for smooth varieties.
+The goal of these talks is to extend this theory to arbitrary schemes.
+
+The strategy is as follows:
+\begin{itemize}
+  \item Start with syntomic cohomology for all primes $p$.
+  \item Modify it cdh locally.
+  \item ``Glue in'' $K$-theory.
+\end{itemize}
+
+\subsection{Syntomic cohomology}
+
+Fix a prime $p$.
+
+For $j \in \ZZ$, the \emph{weight $j$ syntomic cohomology} of a scheme $X$ is $\RGamma_\syn(X, \ZZ_p(j)) \in \Dsf(\ZZ)$, characterized as follows:
+\begin{itemize}
+  \item If $A$ is a $p$-complete ring, then $\RGamma_\syn(\Spec A, \ZZ_p(j)) \fib(\phi_j - 1: \Nc^{\geq j} \Delta_A\{j\} \to \Delta_A\{j\})$,
+    i.e.\ filtered Frobenius fixed points of prismatic cohomology.
+    This is the only point where prismatic cohomology appears.
+    The key point is that prismatic cohomology is quite computable.
+  \item If $p$ is invertible on $X$, then 
+    \[
+      \RGamma_\syn(X, \ZZ_p) = \RGamma_\et(X, \ZZ_p(j)) = \lim_r \RGamma_\et(X, \mu_{p^r}^{\otimes j}).
+    \]
+  \item For general $X$, glue the above evaluated on $\hat{A}_p$, $\hat{A}_p[1/p]$, and $A[1/p]$ as $\Spec A$ varies over affine opens of $X$.
+\end{itemize}
+
+Let's try to actually describe some syntomic cohomology groups.
+
+\begin{dfn}
+  Let $R$ be a ring.
+  The \emph{Milnor $K$-groups} of $R$ are
+  \[
+    K_j^M(R) = R^\times)^{\otimes_\ZZ j} / \bangles{u_1 \otimes \dots \otimes u_j}{u_r + u_s = 1 \textrm{ for some } r \neq s}.
+  \]
+\end{dfn}
+
+Here $K_0^M(R) = \ZZ$ and $K_1^M(R) = R^\times$.
+
+\begin{dfn}
+  The \emph{Artin--Schreier / Kato groups} of an $\FF_p$-algebra $A$ are
+  \[
+    \tilde{\nu}_j(A) = \coker(\phi_j - 1: \Omega^j_{A/\FF_p} \to \Omega^j_{A/\FF_p} / d \Omega^{j-1}_{A / \FF_p})
+  \]
+  where $\phi_j - 1$ is defined via
+  \[
+    a \frac{du_1}{u_1} \wedge \dots \wedge \frac{du_j}{u_j} \mapsto (a^p - a) \frac{du_1}{u_1} \wedge \dots \wedge \frac{du_j}{u_j}
+  \]
+\end{dfn}
+
+We have maps $K_j^M(A) / p \to \ker(\phi_j - 1)$ given by
+\[
+  u_1 \otimes \dots \otimes u_j \mapsto \frac{du_1}{u_1} \wedge \dots \wedge \frac{du_j}{u_j}
+\]
+These are isomorphisms for nice $A$.
+This gives a relationship between Milnor $K$-theory and Artin--Schreier / Kato groups.
+
+Here are some useful facts:
+\begin{itemize}
+  \item Let $A$ be any ring.
+    \begin{itemize}
+      \item If $A$ is a henselian local ring, then $H^n_\syn(A, \FF_p(n)) = K_n^M(A) / p$.
+      \item If $A$ is $p$-henselian (e.g.\ an $\FF_p$-algebra), then $H^n_\syn(A, \FF_p(n-1)) = \tilde{\nu}(j)(A / pA)$.
+      \item If $A$ is $p$-henselian, then $H^n_\syn(A, \FF_p(j)) = 0$ for $j < n-1$.
+    \end{itemize}
+  \item Let $A$ be an $\FF_p$-algebra.
+    \begin{itemize}
+      \item We have $\tilde{\nu}(0)(A) = \coker(A \to A)$ where the map is $a \mapsto a^p - 1$.
+        If $F$ is a field, then Artin--Schreier theory gives an isomorphism $\tilde{\nu}(0)(F) = \Hom(G_F, \FF_p)$.
+      \item There is an exact sequence
+        \[
+          \SES{\Pic(A) / p}{\tilde{\nu(1)(A)}}{\Br(A)[p]}.
+        \]
+        One can prove this by reducing to the case where $A$ is smooth.
+      \item If $I \subset A$ is a Henselian ideal, then $\tilde{\nu}(j)(A) = \tilde{\nu}(j)(A/I)$.
+    \end{itemize}
+  \item Kato tells us to think of $\tilde{\nu}(j)(A)$ as a good replacement of $H^{j+1}_\et(-, \mu_p^{\otimes j})$ when $p$ is not invertible.
+    These groups appear in class field theory.
+  \item Let $C$ be a smooth projective curve over a finite field, and let $F = K(C)$.
+    For any $x \in C$, we can construct the completion $F_x$.
+    Then 
+    \begin{align*}
+      H^0_\Zar(C, \tilde{\nu}(1)) &= \ker(\tilde{\nu}(1)(F) \to \oplus_{x \in C_0} \tilde{\nu}(1)(F_x)) \\
+                               &= \ker(\Br(F)[p] \to \oplus_{x \in C_0} \Br(F_x)[p]) \\
+                               &= 0 \textrm{by the \emph{Brauer--Hasse--Noether theorem}.}
+    \end{align*}
+    The moral is that the cohomology of $\tilde{\nu}(j)$ captures interesting arithmetic information.
+\end{itemize}
+
+\subsection{The cdh topology}
+
+The cdh topology underlies Voevodsky's approach to (avoiding) singularities.
+
+\begin{dfn}
+  An \'etale map of schemes $U \to X$ is a \emph{Nisnevich cover} (or a \emph{completely decomposed cover}) if, for all $x \in X$, there exists $\tilde{x} \in U$ over $X$ such that $k(\tilde{x}) = k(x)$.
+\end{dfn}
+
+The idea is that the Nisnevich topology is close to the Zariski topology but is better in the presence of singularities.
+For example, resolutions of singularities of nodal curves are Nisnevich covers.
+
+\begin{dfn}
+  An \emph{abstract blowup square} is a Cartesian square of schemes
+  \[
+    \begin{tikzcd}
+      Y' \rar \dar & X' \dar["\pi"] \\
+      Y \rar["i"] & X
+    \end{tikzcd}
+  \]
+  where:
+  \begin{itemize}
+    \item $\pi$ is a finitely presented proper map,
+    \item $i$ is a finitely presented closed immersion, and
+    \item $X' \setminus Y' = X \setminus Y$.
+  \end{itemize}
+\end{dfn}
+
+A key example is the blowup of a noetherian scheme $X$ along a closed subscheme $Y$.
+The above level of generality is important for dealing with non-noetherian cases (in which case such squares can arise as base changes of blowups).
+
+\begin{dfn}
+  The \emph{cdh topology} is the Grothendieck topology on the category of schemes generated by:
+  \begin{itemize}
+    \item The Nisnevich topology, and
+    \item Pairs $\{ X' \to X, Y \to X \}$ appearing in abstract blowup squares.
+  \end{itemize}
+\end{dfn}
+
+\begin{rmk}
+  \begin{enumerate}
+    \item Assuming resolution of singularities, any (quasi-excellent) noetherian scheme is cdh-locally regular.
+    \item Local rings in the cdh topology are henselian valuation rings.
+      (The idea is that, given $f, g \in A$, after blowing up along $(f, g)$, either $f | g$ or $g | f$ locally.)
+      These valuation rings are ``homologically regular.''
+  \end{enumerate}
+\end{rmk}
+
+\begin{ex}
+  On $\ZZ[1/p]$-schemes, $\RGamma_\et(-, \mu_p^{\otimes j})$ is a cdh sheaf.
+  This is due to Deligne.
+\end{ex}
+
+\begin{ex}
+  Cohomologies of ``coherent flavor'' (e.g.\ $\RGamma_\Zar(-, \Osc)$, Hodge cohomology, syntomic cohomology for $p$ not invertible) are \emph{not} cdh sheaves.
+  Indeed, $\{ \varnothing \to X, X_\red \to X \}$ is a cdh cover, so cdh sheaves must agree on $X$ and $X_\red$.
+\end{ex}
+
+\section{Matthew Morrow -- Motivic Cohomology II}
+
+Last time we discussed $p$-adic syntomic cohomology and the cdh topology.
+Syntomic cohomology may be viewed as a sheaf $\RGamma_\sym(-, \ZZ_p(j)): \Sch\op \to \Dsf(\ZZ)$.
+We have a sheafification adjunction $L_\cdh: \PSh(\Sch, \Dsf(\ZZ)) \rightleftarrow \Sh_\cdh(\Sch, \Dsf(\ZZ)) : \forget$.
+The cdh sheafification produces cdh cohomology groups.
+
+\subsection{$p$-adic motivic cohomology}
+
+\begin{dfn}
+  For $j \in \ZZ$, define the \emph{$p$-adic motivic cohomology} $\ZZ_p(j)^\mot(-): \Sch\op \to \Dsf(\ZZ)$ by
+  \[
+    \ZZ_p(j)^\mot(X) = \fib\Big(\RGamma_\syn(X, \ZZ_p(j)) \to \big(L_\cdh \tau^{> j} \RGamma_\syn(-, \ZZ_p(j))\big)(X)\Big)
+  \]
+  (or with some slight modification to make everything $p$-complete).
+  The $p$-adic motivic cohomology groups $H^n_\mot(X, \ZZ_p(j))$ are the homology groups of this complex.
+\end{dfn}
+
+\begin{rmk}
+  As far as we are aware, motivic cohomology is not cohomology computed for a specific Grothendieck topology.
+  (Contrast this with, say, syntomic cohomology or \'etale cohomology.)
+  This is why we don't use the notation $\RGamma_\mot(-, \ZZ_p(j))$.
+\end{rmk}
+
+\begin{rmk}
+  \begin{enumerate}
+    \item For $n < j$, we have $H^n_\mot(X, \ZZ_p(j)) = H^n_\syn(X, \ZZ_p(j))$.
+      When $n = j$, we get an injection $H^j_\mot(X, \ZZ_p(j)) \hookrightarrow H^n_\syn(X, \ZZ_p(j))$.
+    \item For $j < 0$, we have $\ZZ_p(j)^\mot = 0$.
+      This can be understood by noting that the prismatic part is trivial (the Frobenius doesn't have interesting negative eigenvalues)
+      and the \'etale part is truncated to throw away the parts that would come from this weight.
+    \item Taking everything mod $p$ in characterstic $p$, we get
+      \[
+        \FF_p(j)^\mot(X) = \fib(\RGamma_\syn(X, \FF_p(j)) \to \RGamma_\cdh(X, \tilde{\nu}(j))[-j-1]).
+      \]
+  \end{enumerate}
+\end{rmk}
+
+Here's a theorem justifying the above definition of $p$-adic motivic cohomology:
+
+\begin{thm}
+  \begin{enumerate}
+    \item There exists a natural filtration on the $p$-adic $K$-theory groups $K(X; \ZZ_p)$ with graded pieces $\ZZ_p(j)^\mot(X)[2j]$.
+      This produces a spectral sequence
+      \[
+        E_2^{ij} = H^{i-j}_\mot(X, \ZZ_p(-j)) \Rightarrow K_{-i-j}(X; \ZZ_p).
+      \]
+      Rationally this degenerates, but there may be subtle information mod $p$.
+    \item Motivic cohomology satisfies a projective bundle formula:
+      \[
+        H^n_\mot(\PP^r_X, \ZZ_p(j)) = \oplus_{i=0}^r H_\mot^{n-2i}(X, \ZZ_p(j-i))
+      \]
+      induced by multiplication by $c^1(\Osc(1)) \in H^2_\mot(X, \ZZ_p(1))$.
+      (There's also a more general formula for projective bundles $\PP(\Esc)$,
+      which can be proved by upgrading this to a statement at the level of complexes and sheafifying.)
+  \end{enumerate}
+\end{thm}
+
+\begin{rmk}
+  \begin{enumerate}
+    \item Beilinson suggested that we should have an abelian, symmetric monoidal category $\MM(X)$ of \emph{mixed motives} on $X$.
+      This should be related rationally to $K$-theory via
+      \[
+        H^i_\mot(X, \QQ(j)) = \Ext^i_{\MM(X)}(\onebb_X, \onebb_X(j))_\QQ = K_{2j-i}(X)^{(j)}_\QQ,
+      \]
+      where the spaces on the right hand side are Adams eigenspaces.
+      This predicts that $K(X)_\QQ = \oplus_{j \geq 0} \QQ(j)^\mot(X)[2j]$, i.e.\ we can decompose rational $K$-theory
+      in terms of ``rational motivic cohomology'' (not yet defined).
+      Part (1) of the theorem above is the $p$-adic non-split analogue.
+    \item We know that any good cohomology theory must satisfy the projective bundle formula,
+      so part (2) justifies thinking of $H^i_\mot$ as a cohomology theory.
+  \end{enumerate}
+\end{rmk}
+
+\subsection{Proof of the theorem: part 1}
+
+We'll sketch a proof of the above theorem.
+Let's restrict attention to mod $p$ motivic cohomology in characteristic $p$.
+We'll need to use:
+\begin{itemize}
+  \item $K$-theory,
+  \item Topological cyclic homology $\TC(X)$, and
+  \item The trace map $\tr: K(X) \to \TC(X)$.
+\end{itemize}
+These all live in the $\infty$-category of spectra.
+
+\begin{dfn}
+  Let $X$ be a scheme in characteristic $p$.
+  We define the \emph{mod $p$ Kato $K$-theory} $K^\Kato(X) = \cofib(\tr: K(X) / p \to \TC(X) / p)$.
+\end{dfn}
+
+In other words, we have $K(X) / p = \fib(\TC(X) / p \to K^\Kato(X))$.
+The groups $\TC(X) / p$ can be computed by Bhatt--Morrow--Scholze.
+More precisely, $\TC(X) / p$ has a filtration with graded pieces $\RGamma_\syn(X, \FF_p(j))[2j]$.
+
+In particular, for all $\FF_p$-algebras $A$, we get edge maps
+\[
+  \tilde{\nu}(j)(A) = H^{j+1}_\syn(A, \FF_p(j)) \to \TC_{j-1}(A; \FF_p).
+\]
+Composing this with $\TC(X) / p \to K^\Kato(X)$ gives a map
+\[
+  \tilde{\nu}(j)(A) \to K_{j-1}^\Kato(A).
+\]
+
+Here are some relevant facts:
+\begin{itemize}
+  \item For $A$ local the above map gives an isomorphism $\tilde{\nu}(j)(A) = K_{j-1}^\Kato(A)$.
+    This follows by combining a ``rigidity'' property of $K^\Kato$ due to Clausen--Mathew--Morrow
+    with the motivic cohomology of smooth varieties.
+  \item For $A$ a valuation ring, we have $K_n^\Kato(A) = 0$ for $n < 0$.
+    This follows from the ``homological regularity'' mentioned in the last lecture.
+  \item By hard results of Kerz--Strunk--Tamme and Land--Tamme, $K^\Kato$ is a cdh sheaf.
+    This relies on the theory of noncommutative motives.
+\end{itemize}
+
+The upshot is that, by cdh sheafifying, we get a filtration on $K^\Kato(X)$ with graded pieces $\RGamma_\cdh(X, \tilde{\nu}(j))[j-1]$.
+This gives a filtration on $K(X) / p$ with graded pieces
+\[
+  \fib\big(\RGamma_\syn(X, \FF_p(j)) \to \RGamma_\cdh(X, \tilde{\nu}(j))[j-1]\big)[2j].
+\]
+This proves part (1) of the theorem.
+
+\subsection{Proof of the theorem: part 2}
+
+To prove part (2), we note that syntomic cohomology satisfies the projective bundle formula.
+A proof can be found in Bhatt--Lurie's absolute prismatic cohomology theorem.
+This uses the projective bundle formula for \'etale cohomology and Hodge cohomology.
+
+It remains to show that $\RGamma_\cdh(-, \tilde{\nu}(j))$ satisfies a projective bundle formula.
+There's no a priori relationship between cdh cohomology of a projective bundle and cdh cohomology of a base (they are both defined using different blowups).
+
+Instead, we can formally reduce to proving the projective bundle formula for $\PP^1_X$ (since $\PP^n_X$ relates to iterated projective bundles via blowups).
+We can also reduce to the case where $X = \Spec V$ for some henselian (?) valuation ring $V$ over $\FF_p$.
+By a ``Milnor excision'' argument we may assume $\rk(V) = 1$ (though $V$ may be non-noetherian).
+It remains to show that the ``multiplication by $c^1(\Osc(1))$'' map
+\[
+  \RGamma_\cdh(V, \tilde{\nu}(j-1))[-1] \to \fib\big(\infty^*: \RGamma_\cdh(\PP^1_V), \tilde{\nu}(j)) \to \RGamma_\cdh(V, \tilde{\nu}(j))\big)
+\]
+is an equivalence for all $j \geq 0$.
+By our hypotheses on $V$, $\RGamma_\cdh(V, \tilde{\nu}(j))$ and $\RGamma_\cdh(V, \tilde{\nu}(j))$ are supported in degree $0$.
+The theory of ``valuative dimension'' ensures that $\RGamma_\cdot(\PP^1_V, \tilde{\nu}(j))$ has amplitude in $[0, 2]$.
+
+
+Let $C(j)(V)$ be the cofiber of the map in question.
+By the above claims we know $C(j)(V)$ has amplitude in $[0, 2]$.
+We need to show $C(j)(V) = 0$.
+
+We have a filtration on the cofiber of
+\[
+  1 - [\Osc(-1)]: K^\Kato(V) \to \fib\big(K^\Kato(\PP^1_V) \to K^\Kato(V)\big)
+\]
+with graded pieces $C(j)(V)[j-1]$ for $j \geq 0$.
+This map is actually an equivalence by the semiorthogonal decomposition of $\Perf(\PP^1)$ (and the theory of noncommutative motives).
+Thus we get a spectral sequence with terms $H^i(C(j)(V))$ converging to $0$.
+To show that $C(j)(V) = 0$, it suffices to prove that the differentials on the $E_2$ page are $0$.
+We can prove this by reducing to the case of fields and using Voevosky's ``presheaves with transfer.''
+
+\section{Matthew Morrow -- Motivic Cohomology III}
+
+Last time we discussed the construction of $p$-adic motivic cohomology $\ZZ_p(j)^\mot: \Sch\op \to \Dsf(\ZZ)$.
+
+\subsection{Integral motivic cohomology}
+
+We can define the integral motivic cohomology of a scheme by gluing its $p$-adic motivic cohomology $\ZZ_p(j)^\mot(X)$ (for all $p$)
+to the rational algebraic $K$-theory $K(X)_\QQ$.
+Here $K_n(X)_\QQ = \oplus_{j \geq 0} K_n(X)_\QQ^{(j)}$ splits as a direct sum of Adams eigenspaces.
+
+Our integral motivic cohomology complexes $Z(j)^\mot(X) \in \Dsf(\ZZ)$ (for $j \in \ZZ$) give rise to integral motivic cohomology groups
+$H^n_\mot(X, \ZZ(j)) = H^n(\ZZ(j)^\mot(X))$.
+These have the following properties:
+\begin{itemize}
+  \item $(\ZZ(j)^\mot(X))^\wedge_p = \ZZ_p(j)^\mot(X)$.
+  \item $H^n_\mot(X, \ZZ(j))_\QQ = K_{2j-n}(X)_\QQ^{(j)}$.
+  \item There is a filtration on $K(X)$ with graded pieces $\ZZ(j)^\mot(X)[2j]$, and this splits rationally.
+  \item The projective bundle formula holds (using $H^2_\mot(X, \ZZ(1))) = \Pic(X)$).
+  \item Using the above, we get a theory of Chern classes: if $\Esc$ is a vector bundle on $X$, then we get
+    $c^i_\mot(\Esc) \in H^{2i}_\mot(X, \ZZ(i))$.
+  \item If $X$ is a smooth algebraic variety, then $H^n_\mot(X, \ZZ(j))$ agrees with the motivic cohomology of Voevodsky, Bloch, etc.
+  \item If we impose $\AA^1$-invariance via a localization $L_{\AA^1}$, we get an isomorphism 
+    \[
+      L_{\AA^1} \ZZ(j)^\mot(X) = \RHom_{\DM(X)}(1_X, 1_X(j)).
+    \]
+    where $\DM(X)$ is some derived category of motives \`a la Voevodsky.
+    We expect that, when $X$ is regular, we can drop the $L_{\AA^1}$.
+  \item (Soul\'e--Weibel vanishing bound): We have $H^n_\mot(X, \ZZ(j)) = 0$ for $n > j + \dim X$.
+\end{itemize}
+
+The filtration mentioned above gives a spectral sequence with $E_2^{ij} = H^{i-j}_\mot(X, \ZZ(-j))$, converging to $K_{-i-j}(X)$.
+This spectral sequence is concentrated in the third and fourth quadrants (the part in the third quadrant should vanish for regular schemes if you believe in Beilinson's vision of mixed motives).
+We can make a few computations of some low degree groups $H^i_\mot(X, \ZZ(1))$:
+\begin{itemize}
+  \item $H^0_\mot(X, \ZZ(1)) = 0$.
+  \item $H^1_\mot(X, \ZZ(1)) = H^0(X, \GG_m)$.
+  \item $H^2_\mot(X, \ZZ(1)) = H^1(X, \GG_m) = \Pic(X)$.
+  \item This pattern does not continue.
+\end{itemize}
+Using this filtration and Soul\'e--Weibel vanishing, we can reprove a conjecture of Weibel on vanishing of some negative $K$-groups.
+
+\subsection{Intersection theory}
+
+We'd really like to understand algebraic cycles (so we can prove the Hodge conjecture, the Tate conjecture, et cetera).
+It's quite hard to produce enough algebraic cycles on a variety.
+The only way to write down motivic cohomology classes is to use algebraic cycles, so a good theory of motives should imply these hard conjectures!
+We're especially interested in allowing singular varieties / schemes in mixed characteristic (these two cases are often related by taking special fibers over $\Spec \ZZ$).
+
+Suppose $X$ is a noetherian scheme.
+We can define Chow groups $\CH^j(X)$ (of codimension $j$ cycles modulo rational equivalence).
+
+For smooth algebraic varieties over a field, Fulton shows:
+\begin{enumerate}
+  \setcounter{enumi}{-1}
+  \item The groups $\CH^j$ are contravariant in $X$.
+  \item There's an intersection product $\CH^j(X) \otimes \CH^i(X) \to \CH^{j+i}(X)$.
+  \item Grothendieck--Riemann--Roch gives an isomorphism of graded rings $K_0(X)_\QQ \simto \oplus_{j \geq 0} \CH^j(X)_\QQ$.
+    This comes from the Chern character.
+\end{enumerate}
+
+On regular schemes in mixed characteristic, Fulton shows that (0) and (1) can be done after $\otimes \QQ$, and (2) also holds.
+Claims (0) and (1) are not known integrally (but are expected).
+
+On singular algebraic varieties, all of (0), (1), and (2) fail.
+In his 2010 ICM talk, Srinivas asked if there exists a good theory of Chow groups and intersection theory on singular varieties.
+
+Here's a proposal for such a theory:
+
+\begin{dfn}
+  The \emph{motivic Chow groups} of a noetherian scheme $X$ are $\CH^j_\mot(X) = H^{2j}_\mot(X, \ZZ(j))$.
+\end{dfn}
+
+\begin{thm}
+  On noetherian schemes:
+  \begin{enumerate}
+    \setcounter{enumi}{-1}
+    \item $\CH^j_\mot$ is contravariant.
+    \item An intersection product $\CH^j_\mot(X) \otimes \CH^i_\mot(X) \to \CH^{j+i}_\mot(X)$ exists.
+    \item Grothendieck--Riemann--Roch holds: there is an isomorphism $K_0(X)_\QQ \simto \oplus_{j \geq 0} \CH^j_\mot(X)_\QQ$.
+    \item The projective bundle formula holds and $\CH^1_\mot(X) = \Pic(X)$, giving a theory of Chern classes $c^j_\mot(\Esc) \in \CH^j_\mot(X)$.
+    \item On smooth varieties, $\CH^j_\mot = \CH^j$.
+    \item There are cycle class maps $\CH^j_\mot \to H^{2j}_\syn(-, \ZZ_p(j))$.
+    \item Given an irreducible closed subset of codimension $j$, we want a cycle class $[Z] \in \CH^j_\mot(X)$.
+      This exists when:
+      \begin{itemize}
+        \item $X$ is an algebraic variety and $Z \cap X_\sing = \varnothing$.
+          (If we try to allow bad cycles passing through the singular locus, we lose GRR.)
+        \item $Z$ is lci in $X$ (due to L.\ Tang).
+        \item $X$ is regular and $j$ is $0$, $1$, $\dim X - 2$, $\dim X - 1$, or $\dim X$.
+        \item $Z$ is a pullback of any of the above.
+      \end{itemize}
+  \end{enumerate}
+\end{thm}
+
+This gives an answer to Srinivas's question.
+We can also produce pullback maps to special fibers for Chow groups of arithmetic surfaces.
+
+The general outline of this story is still relevant when working over $\CC$.
+However, the syntomic cohomology here is just \'etale cohomology, so we can be a little simpler.
+In this case we expect to have more general cycle class maps (into ``Deligne--Beilinson cohomology'').
+
+\section{Zeyu Liu -- Preparatory talks for Petrov's lectures}
+
+\subsection{Motivation}
+
+Let $X$ be a $p$-adic formal scheme (i.e.\ over $\Spf \ZZ_p$).
+We can form some dictionaries:
+\begin{itemize}
+  \item Vector bundles on the Zariski site $X_\Zar$ are vector bundles on $X$, defined as $\lim_{\Spec R \to X} \Vect(R)$.
+  \item Vector bundles on $X_\Zar$ with flat connection are vector bundles on the de Rham stack $X^\dR$.
+  \item For $X$ over $\FF_p$, crystals on the crystalline site $X_\crys$ are vector bundles on the crystallization $X^\crys$.
+  \item Crystals on the prismatic site $X_\Delta$ are vector bundles on the prismatization $X^\Delta$.
+\end{itemize}
+
+To make this all work, we need to use derived algebraic geometry.
+However, we mostly care about the 1-truncated part, so our formalism can be simplified.
+
+\subsection{Quasi-ideals}
+
+The following gives us a good way to use the parts of derived algebraic geometry we'll need.
+
+\begin{dfn}
+  A \emph{quasi-ideal} is a triple $(C, I, \rho)$ where:
+  \begin{itemize}
+    \item $C$ is a ring,
+    \item $I$ is a $C$-module, and
+    \item $\rho: I \to C$ is a $C$-linear map such that $\rho(x) \cdot y = \rho(y) \cdot x$ for all $x, y \in I$.
+  \end{itemize}
+  We will often just write the map $\rho$.
+\end{dfn}
+
+\begin{ex}
+  If $I \subset C$ is an ideal, then $(C, I, I \subset C)$ gives a quasi-ideal.
+\end{ex}
+
+\begin{ex}
+  If $I$ is a generalized Cartier divisor (i.e.\ an invertible $C$-module), we get a quasi-ideal $(C, I, \rho: I \to C)$.
+\end{ex}
+
+Another class of examples comes from the theory of \emph{$\delta$-rings}:
+
+\begin{dfn}
+  A $\delta$-ring is a ring $A$ equipped with $\delta: A \to A$ such that the map $F: A \to A$ defined by $x \mapsto x^p + p \delta(x)$ is a ring homomorphism.
+\end{dfn}
+
+There's a forgetful map from the category of $\delta$-rings to the category of rings.
+This has an right adjoint $W$ given by sending a ring to its $\delta$-ring of Witt vectors $W(R)$.
+
+\begin{ex}
+  Given a $\delta$-ring $A$, an ideal $I \subset A$, and a map $f: A \to R$, we get a quasi-ideal $I \otimes_{A,\tilde{f}} W(R) \to W(R)$.
+\end{ex}
+
+\subsection{Quasi-ideals and animated rings}
+
+Given a quasi-ideal $\rho: I \to C$, we may construct a $1$-truncated simplicial ring
+(i.e.\ an object of $\Fun((\Delta_{\leq 1})\op, \Ring)$, or a groupoid in $\Ring$) as
+\[
+  C \oplus I \rightrightarrows C
+\]
+where:
+\begin{itemize}
+  \item $C \oplus I$ has multiplication $I \times I \to I$ given by $x \cdot y = \rho(x) y$,
+  \item The zeroth face map is $d_0(c, x) = c$,
+  \item The first face map is $d_1(c, x) = c + \rho(x)$, and
+  \item The degeneracy map is $s(c) = (c, 0)$.
+\end{itemize}
+We write $\Cone(\rho)$ for the 1-truncated animated ring obtained from $\rho$.
+(By ``animated ring'' here we mean ``simplicial ring'' up to weak equivalence.)
+
+\begin{ex}
+  We have $\Cone(0 \to C) = C$.
+  More generally, if $I \subset C$ is an ideal, then $\Cone(I \subset C) = C / I$.
+\end{ex}
+
+\begin{ex}
+  Consider again the example of a $\delta$-ring $A$ with an ideal $I$.
+  We let $\rho: I \otimes_{A,\tilde{f}} W(R) \to W(R)$ as before.
+  Let $\ol{A} = A / I$.
+\end{ex}
+
+\subsection{$\GG_a^\sharp$}
+
+Let $\GG_a^\sharp = \Spec \ZZ_p[t, t^2/2!, t^3 / 3!, \dots]$, and write $\gamma_i(t) = t^i / i!$.
+Then $\GG_a^\sharp$ is a group scheme, where:
+\[
+  \frac{(x+y)^n}{n!} = \sum_{i+j=n} \frac{x^i}{i!} \frac{y^j}{j!}.
+\]
+We may view $\GG_a^\sharp$ as an $\AA^1$-module scheme where 
+\[
+  \frac{(ax)^n}{n!} = a^n \frac{x^n}{n!}
+\]
+\begin{ex}
+  There is a quasi-ideal $(R, \GG_a^\sharp(R), (\gamma_i(x)) \mapsto x)$.
+\end{ex}
+
+\begin{prop}
+  On $\Spf \ZZ_p$, we have $\GG_a^\sharp = W^{(F)}$, where
+  \[
+    W^{(F)}(R) = \bset{x \in W(R)}{F(x) = 0}.
+  \]
+\end{prop}
+
+Here $F$ is the Frobenius.
+
+\begin{proof}
+  We have $\Osc(W) = \Spec \ZZ_{(p)}\{x\}_{\delta} = \Spec \ZZ_{(p)}[x_0, x_1, \dots]$ using Joyal coordinates.
+  We may write 
+  \[
+    \Osc(W^{(F)}) = \Spec \ZZ_{(p)}[x_0, \dots] / (x_0^p + px_1, x_1^p + px_2, \dots).
+  \]
+  There's a map $\Osc(\GG_a^\sharp) \to \Osc(W^{(F)})$ satisfying $x \mapsto x_0$, $x^p / p \mapsto -x_1$.
+  One can check that this is both injective and surjective.
+\end{proof}
+
+\begin{cor}
+  Given a $p$-nilpotent ring $R$, the flat cohomology $\RGamma_\fl(\Spec R, \GG_a^\sharp)$ lives in degree $0$ and $1$.
+\end{cor}
+
+\begin{proof}
+  By considering the short exact sequence
+  \[
+    \SES{W^{(F)}}{W}{F_* W}
+  \]
+  it suffices to show $\RGamma_\fl(\Spec R, W)$ is concentrated in degree $0$.
+  Writing $W = \lim_n W_n$ (with $n$-truncated Witt vectors), it suffices to show $\RGamma_\fl(\Spec R, W_n) = 0$ and the transition maps $W_n(R) \twoheadrightarrow W_{n+1}(R) = 0$.
+  The latter claim follows from the definitions, so we really just need to show $\RGamma_\fl(\Spec R, W_n) = 0$.
+  This follows because $W_n$ admits a finite filtration with associated graded given by copies of $\GG_a$, and $\GG_a$ has no higher cohomology.
+\end{proof}
+
+\begin{rmk}
+  If $R$ is a semi-perfect $\FF_p$-algebra, i.e.\ the Frobenius of $R$ is surjective, then the Frobenius of $W(R)$ is surjective.
+  This implies $\RGamma_\fl(\Spec R, \GG_a^\sharp) = \GG_a^\sharp(R)$ is concentrated in degree $0$.
+\end{rmk}
+
+\begin{prop}
+  Pullback along the covering map $\Spec \ZZ \to B\GG_a^\sharp$ induces an equivalence
+  \[
+    \Dsf(B\GG_a^\sharp) = \Dsf_{\theta\nilp}(\ZZ[\theta]).
+  \]
+\end{prop}
+
+\begin{proof}
+  Write down the simplicial diagram governing $\GG_a^\sharp$.
+  Then $\Dsf(B\GG_a^\sharp)$ is the limit of the corresponding cocycle diagram.
+  Thus we may think of $\Dsf(B\GG_a^\sharp)$ as consisting of $M$ together with $\gamma: M \otimes \Osc(\GG_a^\sharp) \to M \otimes \GG_a^\sharp$ satisfying the cocycle condition.
+  These are all governed by some $\theta$.
+\end{proof}
+
+\section{Sasha Petrov -- Differential Geometry in Positive Characteristic via Stacks}
+
+Recall that, if $X$ is a smooth scheme over $R$, then we get a de Rham complex $\Omega_X^\bullet$
+\[
+  \begin{tikzcd}
+    \Osc_X \rar["d"] & \Omega^1_{X/R} \rar["d"] & \dots \rar["d"] & \Omega^p_{X/R} \rar["d"] & \dots.
+  \end{tikzcd}
+\]
+This is a complex of sheaves of $R$-modules.
+We can compute $\RGamma_\dR(X / R) = \RGamma_\Zar(X, \Omega^\bullet_{X/R}) \in \Dsf(R)$.
+
+When $R = \CC$, so $X$ is a smooth variety over $\CC$, we have
+\[
+  \RGamma_\dR(X / \CC) = \RGamma_\sing(X(\CC), \CC).
+\]
+
+\subsection{$p$-adic de Rham theory}
+
+We'd like to understand a $p$-adic analogue of the above.
+
+\begin{thm}[Berthelot--Ogus]
+  Let $X$ be a smooth scheme over $\ZZ_p$, and assume $\dim X < p$.
+  Then the de Rham complex $\Omega^\bullet_X$ is quasi-isomorphic to the complex
+  \[
+  \begin{tikzcd}
+    \Osc_X \rar["pd"] & \Omega^1_{X/R} \rar["pd"] & \dots \rar["pd"] & \Omega^p_{X/R} \rar["pd"] & \dots.
+  \end{tikzcd}
+\]
+  after $p$-adic completion.
+\end{thm}
+
+\begin{rmk}
+  By ``quasi-isomorphic after $p$-adic completion,''
+  we mean that the corresponding complexes on the $p$-adic formal scheme $\hat{X}$ are quasi-isomorphic.
+\end{rmk}
+
+In the situation of the above theorem, we see that if we reduce mod $p$, then $\Omega_{X_{\FF_p}}$ is quasi-isomorphic to a complex with the same terms but with zero differential.
+Therefore $H^n_\dR(X_{\FF_p} / \FF_p) \simeq \oplus_i H^{n-i}(X, \Omega^i_{X_{\FF_p}})$.
+This should not be thought of as a Hodge isomorphism but rather as a piece of additional structure.
+
+Here's another piece of the story:
+
+\begin{thm}[Drinfeld, Bhatt--Lurie]
+  Let $X_0$ be a smooth variety over $\FF_p$.
+  Let $X_1$ be a smooth lift to $\ZZ / p^2$.
+  Then $H^n_\dR(X_0 / \FF_p)$ has a natural $\ZZ/p$-grading $\oplus_{i \in \ZZ/p} H^n_\dR(X_0 / \FF_p)_i$ such that,
+  for $n < p$, there is an isomorphism $H^n_\dR(X_0 / \FF_p)_i \simeq H^{n-i}(X_0, \Omega^i_{X_0/\FF_p})$./
+\end{thm}
+
+\subsection{$D$-modules}
+
+We can generalize de Rham cohomology by working with $D$-modules.
+Let $X$ be a smooth scheme over a commutative ring $R$.
+
+\begin{dfn}
+  The category of \emph{$D$-modules} on $X$, written $D_{X/R}\dMod$, is the category with objects $(\Msc, \nabla)$ where:
+  \begin{itemize}
+    \item $M$ is a quasicoherent sheaf on $X$, and
+    \item $\nabla: M \to M \otimes \Omega^1_{X/R}$ is a map of sheaves of $R$-modules
+  \end{itemize}
+  such that:
+  \begin{itemize}
+    \item $\nabla(fm) = f\nabla(m) + m \otimes df$ for all $f \in \Osc_X(U)$ and $m \in M(U)$, and
+    \item $\nabla^2 = 0$.
+  \end{itemize}
+\end{dfn}
+
+\begin{ex}
+  Our first example of a $D$-module is $M = \Osc_X$ with $\nabla$ the de Rham differential $d$.
+\end{ex}
+
+\begin{lem}
+  We have $\RGamma_\dR(X/R) = \RHom_{D_{X/R}\dMod}(\Osc_X, \Osc_X)$.
+\end{lem}
+
+The category of $D$-modules may be understood as the category of modules over the quasicoherent shaef of associative algebras $D_{X/R}$, where
+\[
+  D_{X/R}(U) = \Osc_X(U)\bangles{\partial_v}{v \in T_X(U)} / \sim
+\]
+where we impose the relations:
+\begin{itemize}
+  \item $\partial_{v_1 + v_2} = \partial_{v_1} + \partial_{v_2}$.
+  \item $f \partial_v = \partial_{fv}$.
+  \item $[\partial_v, f] = L_v(f)$.
+  \item $[\partial_{v_1}, \partial_{v_2}] = \partial_{[v_1, v_2]}$.
+\end{itemize}
+
+Working with associative algebras is rather annoying.
+We could instead hope to produce a stack $X^{\hat{\dR}}$ such that $\QCoh(X^{\hat{\dR}}) = D_{X/R}\dMod$.
+This should come with a map $\can: X \to X^{\hat{\dR}}$ such that $\can^*$ is the forgetful map $D_{X/R}\dMod \to \QCoh(X)$.
+
+\subsection{The characteristic zero case}
+
+Let's suppose for the moment that $F$ is a field of characteristic zero.
+Let $X$ be a smooth scheme over $F$.
+The $D$-module axioms impose some strong conditions on the underlying quasicoherent sheaves:
+
+\begin{lem}
+  Let $M \in D_{X/F}\dMod$.
+  For $x \in X(F)$, write $M|_{\hat{\Osc}_{X,x}} = \lim_n M / \mfr_x^n$ and $M_x = x^* M$.
+  Then we have
+  \[
+    M|_{\hat{\Osc}_{X,x}} = M_x \hat{\otimes}_F \hat{\Osc}_{X,x}$.
+  \]
+\end{lem}
+
+\begin{proof}
+  We imitate the corresponding proof in differential geometry.
+  We define a map $M_x \to M|_{\hat{\Osc}_{X,x}}$ as follows.
+  Write $\mfr_X = (t_1, \dots, t_n)$.
+  For $s \in M_x$, choose an extension $\tilde{s} \in M(U)$.
+  Then we can define our map by sending $s$ to
+  \[
+    \sum_{i_1, \dots, i_n \geq 0} \frac{(-1)^{i_1 + \dots + i_n}}{i_1! \dots i_n!} t_1^{i_1} \dots t_n^{i_n} \nabla_{\partial_{t_1}}^{i_1} \dots \nabla_{\partial_{t_n}}^{i_n} (\tilde{s}).
+  \]
+  One checks that this is well-defined / independent of our choices and that this induces the desired isomorphism.
+\end{proof}
+
+\begin{rmk}
+  In the $1$-dimensional case, this is just taking a Taylor series of $s$ (with alternating coefficients).
+\end{rmk}
+
+\subsection{Beyond characteristic zero}
+
+We'd like to figure out how to generalize the above lemma in arbitrary characteristic.
+It seems like the main problem is the presence of divided powers in our formula.
+We can get past this by the following construction:
+
+\begin{dfn}
+  Let $\GG_{a,\ZZ}^\sharp = \Spec \ZZ[t^n / n!]_{n \in \NN}$.
+  This is a group scheme with a homomorphism to $\GG_{a,\ZZ}$.
+  We let $\GG_{a,\ZZ}^\hat{\sharp}$ be the formal completion of this, i.e.\ $\Spf \ZZ[[t^n / n!]]_{n \in \NN}$.
+  For arbitrary $R$, let $\GG_{a,R}^\hat{\sharp} = \Spec R \times_{\Spec \ZZ} \GG_{a,\ZZ}^\hat{\sharp}$.
+  This is still a formal group scheme with an action to $\AA^1_R$.
+\end{dfn}
+
+\begin{lem}
+  Let $R$ be any ring.
+  Then $D_{\AA^1/R}\dMod$ is equivalent to the category $\QCoh(\AA^1)^{\GG_{a,R}^\hat{\sharp}}$ 
+  of $\hat{\GG}_{a,R}^\sharp$-equivariant quasicoherent sheaves on $\AA^1_R$.
+\end{lem}
+
+\begin{proof}
+  The equivariance data is governed by a coaction $M \to M \hat{\otimes} R[[t^n / n!]]_{n \in \NN}$.
+  Given a flat connection $\nabla$ on $M$, we get such a coaction via the formula
+  \[
+    m \mapsto \sum_{n \geq 0} \nabla_{\partial_t}^n(m) \otimes \frac{t^n}{n!}.
+  \]
+  Conversely, one checks that every coaction arises in this way.
+\end{proof}
+
+Thus the (completed) de Rham stack of $\AA^1_R$ is
+\[
+  \AA^{1,\hat{\dR}}_R = [\AA^1_R / \GG_{a,R}^\hat{\sharp}]
+\]
+where we take the quotient stack in the fpqc topology.
+
+How can we extend this to arbitrary varieties?
+If $X$ is an arbitrary affine scheme of finite type over $R$, then we can choose a closed embedding $X \hookrightarrow \AA^n_R$.
+We can define a ``divided power envelope of $X$'' $(\AA^n_R)_X^{\hat{\sharp}}$.
+Then
+\[
+  X^{\hat{\dR}} = [(\AA^n_R)_X^{\hat{\sharp}} / (\GG_{a,R}^{\hat{\sharp}})^{\times n}]
+\]
+
+\begin{ex}
+  Suppose $X \hookrightarrow \AA^n$ is a regular embedding, so we may view $X$ as a derived fiber product
+  \[
+    \begin{tikzcd}
+      X \rar \dar & \AA^n_R \dar["(f_1, \dots, f_m)"] \\
+      \Spec R \rar["0"] & \AA^m_R.
+    \end{tikzcd}
+  \]
+  Then we get
+  \[
+    \begin{tikzcd}
+      X^{\hat{\dR}} \rar \dar & (\AA^{1,\hat{\dR}})^{\times n} \dar["(f_1, \dots, f_m)"] \\
+      \Spec R \rar["0"] & (\AA^m_R)^{\times m}.
+    \end{tikzcd}
+  \]
+\end{ex}
+
+To define $X^{\hat{\dR}}$ for every $X$, it suffices to know $\AA^{1,\hat{\dR}}$ as a stack of $R$-algebras.
+We will discuss this more in the next lecture.
+
+\section{Sasha Petrov -- Differential Geometry in Positive Characteristic via Stacks II}
+
+Recall, for any commutative ring $R$, we have
+\[
+  \AA^{1,\hat{\dR}} = [\AA^1_R / \GG_{a,R}^{\hat{\dR}}].
+\]
+Furthermore, there are equivalences
+\[
+  D_{\AA^1}\dMod \simeq \QCoh(\AA^{1,\har{\dR}}_R)
+\]
+and
+\[
+  \QCoh(\AA^1_R) \simeq \QCoh(B\GG_a^{\hat{\sharp}})
+\]
+The latter comes from noting that $\Osc(\GG_a^{\hat{\sharp}}) = \Osc(\AA^1)^\vee$.
+
+\subsection{Constructing the de Rham stack}
+
+Given a scheme $X$, we would like to define a de Rham stack $X^{\hat{\dR}}$ with the following properties:
+\begin{itemize}
+  \item The functor $(-)^{\hat{\dR}}$ preserves derived fiber products.
+  \item If $X = \cup_i U_i$, then $X^{\hat{\dR}} = \colim_i U_i^{\hat{\dR}}$ (where the colimit is understood as a sheaf--theoretic colimit).
+\end{itemize}
+These properties essentially tell us what $(-)^{\hat{\dR}}$ has to be (given its behavior in simple cases).
+More precisely, we can use the following:
+
+\begin{lem} \label{lem:construct_functor_from_A1}
+  Let $R$ and $S$ be commutative rings.
+  Suppose we are given a functor $(-)^{?}: \Aff_{/R} \to \Sch_{/S}$ which commutes with limits.
+  Then:
+  \begin{enumerate}
+    \item $\AA^{1,?}_R$ is equipped with a (natural) structure of an $R$-algebra scheme, i.e.\ the functor of points of $\AA^{1,?}_R$ takes values in $R$-algebras.
+    \item For all $S$-algebras $A$, there is a natural isomorphism
+      \[
+        X^{?}(A) = X(\AA^{1,?}(A)).
+      \]
+  \end{enumerate}
+  This gives an equivalence between limit-preserving functors $\Aff_{/R} \to \Sch_{/S}$ and $R$-algebra schemes over $S$.
+\end{lem}
+
+The proof follows from the fact that any affine scheme is a limit of products of copies of $\AA^1$.
+If we only care about schemes which are finitely presented, we only need $(-)^{?}$ to preserve affine schemes.
+
+To use \cref{lem:construct_functor_from_A1}, we take $S = R$ and note that the stack $\AA^{1,\hat{\dR}}_R$ takes values in ``$R$-algebra groupoids.''
+Let's try to understand why this is the case.
+
+\begin{ex}
+  If $R$ is a $\QQ$-algebra, then $\GG_a^{\hat{\sharp}}(A) = \hat{\GG}_a(A)$ classifies nilpotents in $A$.
+  Then $\GG_a^{\hat{\sharp}}(A) \hookrightrrow \AA^1(A)$ is the ideal of nilpotents.
+\end{ex}
+
+More generally, we use the fact that the complex $\GG_a^{\hat{\sharp}} \to \AA^1$ is a dg-algebra in schemes.
+This is a ``quasi-ideal'' in the language of Zeyu's talk.
+This is a dg-algebra concentrated in degrees $-1$ and $0$, which is good enough to give us a simplicial commutative ring.
+We can view $\AA^{1,\hat{\dR}}_R$ as the quotient groupoid of this quasi-ideal.
+Therefore we may define:
+
+\begin{dfn}
+  For a scheme $X$ over $R$, we define $X^{\hat{\dR}}$ by
+  \[
+    X^{\hat{\dR}}(A) = X(\AA^{1,\hat{\dR}}_R(A))
+  \]
+  for any $R$-algebra $A$.
+\end{dfn}
+
+\begin{ex}
+  Let $I \to B$ be a quasi-ideal over $R$.
+  Then $\AA^n_R([B/I]) = [B/I]^{\times n}$.
+  More generally, if $X = \Spec R[x_1, \dots, x_n] \otimes^\Lbf_{(f_1,\dots,f_m), R[y_1, \dots, y_m], 0} R$, then
+  \[
+    X([B/I]) = [B/I]^{\times n}_{(f_1,\dots,f_m), [B/I]^{\times m}, 0} 0
+  \]
+  We can extend to arbitrary smooth schemes by working Zariski locally and using the fact that our construction is a Zariski sheaf.
+\end{ex}
+
+\begin{prop}
+  For all smooth $X$ over $R$, we have
+  \[
+    \QCoh(X^{\hat{\dR}}) = D_{X/R}\dMod.
+  \]
+\end{prop}
+
+\subsection{Transmutation and an uncompleted de Rham stack}
+
+Here's some notation for a more general phenomenon:
+
+\begin{dfn}
+  Let $R$ and $S$ be rings, and let $\Rc$ be a functor from $S$-algebras to $R$-algebra groupoids.
+  For a scheme $X$ over $R$, the \emph{transmutation} of $X$ with respect to $\Rc$ is the stack $X^\Rc$ over $S$ defined by $X^\Rc(A) = X(\Rc(A))$.
+\end{dfn}
+
+\begin{ex}
+  For any $X$, we have $X^{\AA^1} = X$.
+\end{ex}
+
+\begin{ex}
+  For any $X$, we have $X{\AA^{1,\hat{\dR}}} = X^{\hat{\dR}}$.
+\end{ex}
+
+There's another notion of ``de Rham stack'' that people often consider:
+
+\begin{dfn}
+  Let $\AA^{1,\dR} = [\AA^1_R / \GG_{a,R}^\sharp]$.
+  This is an $R$-algebra stack.
+  Given a scheme $X$ over $R$, we can define $X^{\dR} = X^{\AA^{1,\dR}}$.
+\end{dfn}
+
+\begin{ex}
+  Let $R$ be a $\QQ$-algebra.
+  Then $G_{a,R}^{\sharp} = \AA^1_R$, so the corresponding groupoid is trivial and we just get $X^{\dR} = \Spec R$.
+\end{ex}
+
+Things are much more interesting in positive characteristic:
+
+\begin{prop}
+  Let $R$ be a $\ZZ / p^n$-algebra, and let $X$ be a smooth scheme over $R$.
+  Then $\QCoh(X^{\dR}) = D_X\dMod^{\qnilp}$, the full subcategory of $(M, \nabla) \in D_X\dMod$ for which
+  the $p$-curvature of $\nabla \mod p$ on $M / p$ is locally nilpotent.
+\end{prop}
+
+\begin{ex}
+  The category $\QCoh(\AA^{1,\dR}_{\FF_p})$ consists of $M$ over $\FF_p[t]$ together with $\nabla_{\partial_t}$ such that $\nabla_{\partial_t}^p$ is locally nilpotent.
+\end{ex}
+
+\begin{rmk}
+  We have $\QCoh(B\GG_a^{\sharp}) = \QCoh(\hat{(\AA^1)}_0)$.
+\end{rmk}
+
+\subsection{Quantizing $D$-modules}
+
+Here's a ``quantized'' variant of the notion of $D$-modules:
+
+\begin{dfn}
+  Let $X$ be a smooth scheme over $R$, and let $h \in R$.
+  Let $D_X^h\dMod$ consist of $(M \in \QCoh(X), \nabla: M \to M \otimes \Omega^1_X)$ where:
+  \begin{itemize}
+    \item $\nabla$ is $R$-linear,
+    \item $\nabla(fm) = f\nabla(m) + hm \otimes df$, and
+    \item $\nabla^2 = 0$.
+  \end{itemize}
+\end{dfn}
+
+Note that $D_X^1\dMod = D_X\dMod$.
+
+We can again prove interesting things in positive characteristic:
+
+\begin{prop}
+  Let $X$ be a smooth formal scheme over $\ZZ/p$, and let $\tilde{F}: X \to X$ lift the Frobenius.
+  Then:
+  \begin{enumerate}
+    \item The de Rham complex $\Omega_X^\bullet$ on $X$ is quasi-isomorphic to the $p$-rescaled complex
+    \[
+      \begin{tikzcd}
+        \Osc_X \rar["pd"] & \Omega^1_X \rar["pd"] & \dots.
+      \end{tikzcd}
+    \]
+  \item There is an equivalence
+    \[
+      D_X\dMod^\qnilp = D_X^p\dMod^\qnilp.
+    \]
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}[Proof of part (2)]
+  Let $(M, \nabla) \in D_X^p\dMod^\qnilp$ with $M$ locally free over $X$.
+  If we pull back along $\tilde{F}$, we get $(\tilde{F}^* M, \tilde{F}^* \nabla / p) \in D_X\dMod^\qnilp$.,
+  One can check that this gives an equivalence (?).
+\end{proof}
+
+\begin{cor}
+  Every $(N, \nabla) \in D_X\dMod^\qnilp$ satisfies $N = \tilde{F}^* M$ for some $N$.
+\end{cor}
+
+This should be witnessed by a factorization
+\[
+  \begin{tikzcd}
+    X \ar[dr, "\tilde{F}"] \ar[rr] & & X^{\dR} \\
+                                   & X \ar[ur, dashed] &
+  \end{tikzcd}
+\]
+How can we construct this?
+
+\begin{lem}
+  Let $X$ be a flat scheme over $\ZZ_p$.
+  Then there exists $X^\delta \to X$ together with a Frobenius lift $\tilde{F}_{X^\delta}$ such that,
+  for all $Y$ flat over $\ZZ_p$ with a Frobenius lift $\tilde{F}_Y$ and a map $Y \to X$,
+  there exists a $Y \to X^\delta$ lifting $Y \to X$ and commuting with the corresponding Frobenius lifts.
+\end{lem}
+
+\begin{ex}
+  For $X$ over $\QQ_p$, we have $X^\delta = \prod_{i=0}^\infty X$.
+\end{ex}
+
+We can take $X^\delta = X^W$ where $W$ is the $\ZZ_p$-algebra scheme of $p$-typical Witt vectors.
+
+\section{Sasha Petrov -- Differential Geometry in Positive Characteristic via Stacks III}
+
+\subsection{Review}
+
+Recall that last time we introduced a notion of ``transmutation.''
+Given rings $R$ and $S$ and a stack $\Rc$ from $S$-algebras to ``$R$-algebras in groupoids,''
+then for any scheme $X$ over $R$, we can define a stack $X^{\Rc}(S)$ via $X^{\Rc}(A) = X(\Rc(A))$.
+We won't define the notion of ``$R$-algebras in groupoids'' precisely, but a key example is the following:
+
+\begin{ex}
+  Let $d: I \to B$ be a quasi-ideal, i.e.\ a commutative dg-algebra concentrated in degrees $-1$ and $0$.
+  Then $[B / I] = \cone(d)$ is an $R$-algebra in groupoids.
+  Given an algebra $T$ over $R$, the groupoid $[B/I](T)$ consists of diagrams
+  \[
+    \begin{tikzcd}
+      I \rar[hook] \ar[dr, "d"] & \tilde{T} \rar[twohead] & T \\
+                                & B & 
+    \end{tikzcd}
+  \]
+  such that:
+  \begin{itemize}
+    \item $\tilde{T}$ is an $R$-algebra,
+    \item $f$ is an $R$-algebra map, and
+    \item The $\tilde{T}$-module structure on $I$ coincides with that induced by $\tilde{T} \xrightarrow{f} B \curvearrowright I$.
+  \end{itemize}
+\end{ex}
+
+\subsection{Frobenius lifts and Witt vectors, continued}
+
+Last time we noticed that, if $X$ is a smooth formal scheme over $\ZZ_p$ together with a Frobenius lift $\tilde{F}: X \to X$
+(so $\tilde{F} \mod p$ is the Frobenius on $X_{\FF_p}$), then the structure map $X \to X^{\dR}$ factors through $\tilde{F}$.
+Say that the induced map is $s_{\tilde{F}}: X \to X^{\dR}$; our goal is to understand this new map.
+We claimed:
+
+\begin{lem}
+  Let $X$ be a flat scheme over $\ZZ_p$.
+  Then there exists $X^\delta \to X$ together with a Frobenius lift $\tilde{F}_{X^\delta}$ such that,
+  for all $Y$ flat over $\ZZ_p$ with a Frobenius lift $\tilde{F}_Y$ and a map $Y \to X$,
+  there exists a $Y \to X^\delta$ lifting $Y \to X$ and commuting with the corresponding Frobenius lifts.
+\end{lem}
+
+\begin{proof}
+  Let $X = \AA^1_{\ZZ_p} = \Spec \ZZ_p[x]$.
+  Then $X^\delta$ will be affine, and we will take
+  \[
+    \Osc(X^\delta) = \ZZ_p[x_0, x_1, \dots]
+  \]
+  such that $\tilde{F}_{X^\delta}(x_i) = x_i^p + px_{i+1}$.
+  It is easy to check that this satisfies the given universal property.
+  Another name for $\AA^{1,\delta}_{\ZZ_p}$ is $W$, the ring scheme of Witt vectors.
+
+  Now we observe that the functor $X \mapsto X^\delta$ must preserve limits if it exists.
+  Thus, by \cref{lem:construct_functor_from_A1}, we must have $X^\delta(A) = X(W(A))$.
+  This turns out to give a definition of $X^\delta$ satisfying the desired conditions.
+\end{proof}
+
+We can think of the ring scheme of Witt vectors as
+\[
+  W(R) = \bset{[a_0] + v[a_i] + v^2[a_2] + \dots}{a_i \in R}.
+\]
+This is equipped with a ring structure such that the map $W(R) \to \prod_{i \geq 0} R$ given by
+\[
+  [a_0] + v[a_i] + v^2[a_2] + \dots \mapsto (a_0, a_0^p + p a_1, a_0^{p^2} + p a_1^p + p^2 a_2, \dots)
+\]
+is a ring homomorphism.
+This uniquely characterizes the ring structure on $W$.
+We have $X^W = X^\delta$, and we'll switch to using the notation $X^W$ (since it's compatible with our discussion of transmutation).
+
+\begin{ex}
+  We have $W(\FF_p) = \ZZ_p$.
+\end{ex}
+
+\begin{ex}
+  For any $R$ over $\QQ_p$, we have $W(R) = \prod_{i \geq 0} R$ as rings.
+\end{ex}
+
+Returning to our stated goal, we see that $s_{\tilde{F}}$ factors through the structure map $X \to X^W$.
+Thus it remains to describe the induced map $X^W \to X^{\dR}$.
+
+\begin{prop}
+  There is an isomorphism of $\ZZ_p$-algebra stacks over $\ZZ_p$
+  \[
+    \AA^{1,\dR} = \cone(\GG_a^\sharp \to \GG_a) = \cone(W \xrightarrow{\cdot p} W) = W / p.
+  \]
+\end{prop}
+
+\begin{rmk}
+  This gives an equivalence between $D_{\AA^1}\dMod^\qnilp$ and the category of quasicoherent sheaves on $W$
+  with a $W$-equivariant structure for the ``multiplication by $p$'' map of $W$ on itself.
+\end{rmk}
+
+\begin{cor}
+  For all $X$ over $\ZZ_p$, there exists an fpqc surjection $X^W \twoheadrightarrow X^{\dR} = X^{W/p}$.
+\end{cor}
+
+\subsection{Proving the main results}
+
+The following result is of crucial importance:
+
+\begin{lem}[Drinfeld, Moulinos--To\"en--Robalo]
+  There is an equivalence $\GG_a^\sharp \simeq W^{F=0}$ as $W$-module schemes over $\ZZ_p$.
+\end{lem}
+
+\begin{proof}
+  We may think of $\GG_a^{\sharp}$ as a flat $\ZZ_p$-scheme with a Frobenius lift $\tilde{F}$ given by zero.
+  This induces a map $\GG_a^{\sharp} \to W^{F=0}$.
+\end{proof}
+
+We were interested in explaining the following result:
+
+\begin{thm}
+  Let $X$ be a smooth formal scheme over $\ZZ_p$, and let $X_0 = X \times_{\ZZ_p} \FF_p$.
+  Then $H^n(X_0 / \FF_p)$ has a natural nontrivial $\ZZ/p$-grading.
+\end{thm}
+%To relate this to what we've been discussing so far, suppose that $Y$ is a smooth scheme over a ring $R$.
+%Then we can also write $Y^{\dR} = [Y / (Y \times Y)^\sharp_\Delta]$.
+
+If $R$ contains $\ZZ/p^n$, then $\RGamma_{\dR}(X / R) = \RGamma(X^{\dR}, \Osc_{X^{\dR}})$.
+We want to show that, given $X$ over $\ZZ_p$, there exists an action of $\GG_m^\sharp$ on $X_0^{\dR}$, where
+\[
+  \GG_{m,\ZZ}^\sharp = \Spec \ZZ[t^{\pm 1}][(t-1)^n / n!]_{n \in \NN}.
+\]
+
+\begin{lem}
+  There is a short exact sequence
+  \[
+    \begin{tikzcd}
+      1 \rar & \GG_m^\sharp \rar["\log"] & \GG_m^\sharp \rar & 1 
+    \end{tikzcd}
+  \]
+  over $\Spf \ZZ_p$, where $\log$ is defined using the usual formal power series.
+\end{lem}
+
+Given the above claims, we get $\mu_p \hookrightarrow \GG_{m,\FF_p}^\sharp \curvearrowright X_0^{\dR}$.
+This gives $\mu_p \curvearrowright H^n(X_0^\dR, \Osc_{X_0}^{\dR}) = H^n_{\dR}(X_0 / \FF_p)$,
+which corresponds to a $\ZZ/p$-grading on $H^n_{\dR}(X_0 / \FF_p)$.
+
+To prove this all, note that we can write $X_0^\dR = X_0^{[\GG_a / \GG_a^\sharp]}$.
+Our isomorphism $[W / p] = [\GG_a / \GG_a^\sharp]$ restricts to an isomorphism of $\FF_p$-algebra stacks,
+so $X_0^\dR = X_0^{[W/p]}$.
+Because $X_0$ has a lift $X$ to $\ZZ_p$, there is a cover $(X^W)_{\FF_p} \to X_0^{[W/p]}$.
+
+Note that $\GG_m^\sharp$ acts on $[W/p]|_{\FF_p}$ by $\ZZ_p$-algebra automorphisms as follows.
+For an $R$-point $x \in \GG_m^\sharp$, we have $x - 1 \in \GG_a^\sharp = W^{F=0}$, and we have a canonical map $\can: \GG_a^\sharp \to W$.
+We let $x$ act on $W$ via multiplication by $1 + \can(x-1)$.
+Then $\cdot p: W \to W$ is equivariant for this action on the domain and the trivial action on the codomain.
+This induces an action of $\GG_m^\sharp$ on $[W/p]|_{\FF_p}$.
+From this we obtain the desired action of $\GG_m^\sharp$ on $(X^{[W/p]})_{\FF_p} = X_0^{[W/p]}$.
+
+\end{document}
